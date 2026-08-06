@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test ML Service</title>
+</head>
+<body>
+    <h1>ML Service Connection Test</h1>
+    <button onclick="testConnection()">Test Connection</button>
+    <div id="result"></div>
+    
+    <script>
+        async function testConnection() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing...';
+            
+            try {
+                // Test health endpoint
+                const healthResponse = await fetch('http://localhost:5000/api/health');
+                const healthData = await healthResponse.json();
+                resultDiv.innerHTML += '<p>Health check: ' + JSON.stringify(healthData) + '</p>';
+                
+                // Test predict endpoint with a tiny test image
+                const testImage = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+                
+                const predictResponse = await fetch('http://localhost:5000/api/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ image: testImage })
+                });
+                
+                const contentType = predictResponse.headers.get('content-type');
+                resultDiv.innerHTML += '<p>Predict response content-type: ' + contentType + '</p>';
+                resultDiv.innerHTML += '<p>Status: ' + predictResponse.status + '</p>';
+                
+                if (contentType && contentType.includes('application/json')) {
+                    const predictData = await predictResponse.json();
+                    resultDiv.innerHTML += '<p>Success! Result: ' + JSON.stringify(predictData).substring(0, 200) + '...</p>';
+                } else {
+                    const text = await predictResponse.text();
+                    resultDiv.innerHTML += '<p>ERROR: Got non-JSON response: ' + text.substring(0, 200) + '</p>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML += '<p style="color: red;">Error: ' + error.message + '</p>';
+            }
+        }
+    </script>
+</body>
+</html>
+

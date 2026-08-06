@@ -1,0 +1,240 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f9fbf9;
+    color: #333;
+    padding-bottom: 80px;
+}
+
+.app-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #f9fbf9;
+    min-height: 100vh;
+}
+
+/* Result Content */
+.result-content {
+    padding: 24px 20px;
+}
+
+/* Result Card */
+.result-card {
+    background-color: #fff8f3;
+    border: 1px solid #ffe0b2;
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 12px rgba(255, 152, 0, 0.05);
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.result-icon {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.result-icon.warning {
+    background-color: #fff3e0;
+    color: #ff9800;
+}
+
+.result-icon.healthy {
+    background-color: #e8f5e9;
+    color: #4caf50;
+}
+
+.result-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.result-icon.warning svg {
+    stroke: #f57c00;
+}
+
+.result-info {
+    flex: 1;
+}
+
+.result-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+    line-height: 1.2;
+}
+
+.confidence-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.confidence-badge.warning {
+    background-color: #ffe0b2;
+    color: #e65100;
+}
+
+.confidence-badge.healthy {
+    background-color: #c8e6c9;
+    color: #2e7d32;
+}
+
+.result-description {
+    font-size: 15px;
+    color: #4a4a4a;
+    line-height: 1.6;
+    margin-top: 16px;
+    font-weight: 400;
+}
+
+/* Treatment Button */
+.treatment-btn {
+    width: 100%;
+    padding: 18px;
+    background-color: #22c55e;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 24px;
+    transition: background-color 0.2s, transform 0.1s;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+}
+
+.treatment-btn:hover {
+    background-color: #16a34a;
+}
+
+.treatment-btn:active {
+    transform: scale(0.98);
+}
+
+/* Secondary Buttons */
+.secondary-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.secondary-btn {
+    flex: 1;
+    padding: 16px;
+    background-color: white;
+    color: #1a1a1a;
+    border: 1px solid #e5e7eb;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.1s;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.secondary-btn:hover {
+    border-color: #2a9d8f;
+    background-color: #f8f8f8;
+}
+
+.secondary-btn:active {
+    transform: scale(0.98);
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    background-color: white;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 12px;
+    transition: background-color 0.2s;
+    flex: 1;
+    max-width: 120px;
+}
+
+.nav-item.active {
+    background-color: #e8f5e9;
+}
+
+.nav-icon-wrapper {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background-color: transparent;
+    transition: background-color 0.2s;
+}
+
+.nav-item.active .nav-icon-wrapper {
+    background-color: #a5d6a7;
+}
+
+.nav-icon {
+    stroke: #666;
+    transition: stroke 0.2s;
+}
+
+.nav-item.active .nav-icon {
+    stroke: #2a9d8f;
+}
+
+.nav-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #999;
+    transition: color 0.2s;
+}
+
+.nav-item.active .nav-label {
+    color: #2a9d8f;
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    .result-card {
+        padding: 20px;
+    }
+
+    .result-title {
+        font-size: 24px;
+    }
+}

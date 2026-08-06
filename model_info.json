@@ -1,0 +1,50 @@
+{
+  "cnn": {
+    "input_shape": [
+      null,
+      224,
+      224,
+      3
+    ],
+    "output_shape": [
+      null,
+      9
+    ],
+    "layers": [
+      {
+        "name": "conv2d",
+        "class": "Conv2D"
+      },
+      {
+        "name": "max_pooling2d",
+        "class": "MaxPooling2D"
+      },
+      {
+        "name": "conv2d_1",
+        "class": "Conv2D"
+      },
+      {
+        "name": "max_pooling2d_1",
+        "class": "MaxPooling2D"
+      },
+      {
+        "name": "conv2d_2",
+        "class": "Conv2D"
+      }
+    ]
+  },
+  "yolo": {
+    "names": {
+      "0": "early_blight",
+      "1": "healthy_leaf",
+      "2": "insect_damage",
+      "3": "leaf_curl_disease",
+      "4": "leaf_miner",
+      "5": "nutrient_deficiency",
+      "6": "red_spider_mites",
+      "7": "thrips",
+      "8": "viral_disease",
+      "9": "white_flies"
+    }
+  }
+}

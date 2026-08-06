@@ -1,0 +1,28 @@
+# Node
+node_modules/
+
+# Environment
+.env
+
+# Logs
+*.log
+
+# Build
+dist/
+build/
+
+# OS
+.DS_Store
+
+# 🔴 ADD THESE (IMPORTANT FOR YOUR ERROR)
+mongo_data/
+*.h5
+final_dataset/
+PlantVillage/
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
